@@ -62,6 +62,12 @@
       flake = false;
     };
 
+    # Cursor team's agent skills (pstack), used for technical-writing + unslop
+    cursor-plugins = {
+      url = "github:cursor/plugins";
+      flake = false;
+    };
+
     commandshift = {
       url = "github:VasylBaran/CommandShift/1.05";
       flake = false;
