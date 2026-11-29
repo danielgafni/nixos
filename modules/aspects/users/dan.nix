@@ -34,7 +34,12 @@
         "input"
       ];
     };
-    homeManager = {pkgs, ...}: let
+    homeManager = {
+      config,
+      lib,
+      pkgs,
+      ...
+    }: let
       pkgs-devenv = import inputs.nixpkgs-devenv {
         inherit (pkgs.stdenv.hostPlatform) system;
       };
@@ -57,6 +62,20 @@
         "herdr/plugins/config/persiyanov.reviewr/config.toml".source = ./dan/herdr-reviewr.toml;
         "herdr-app/themes/catppuccin-mocha.json".source = ./dan/herdr-app-catppuccin-mocha.json;
       };
+
+      # herdr-app writes settings.json itself (zoom, theme picker), so merge
+      # our keys in instead of symlinking a read-only file.
+      home.activation.herdrAppSettings = lib.hm.dag.entryAfter ["writeBoundary"] ''
+        f="${config.xdg.configHome}/herdr-app/settings.json"
+        run mkdir -p "$(dirname "$f")"
+        [ -s "$f" ] || run sh -c "echo '{}' > \"$f\""
+        tmp="$(mktemp)"
+        ${lib.getExe pkgs.jq} --argjson s ${lib.escapeShellArg (builtins.toJSON {
+          theme = "catppuccin-mocha";
+          font = "Maple Mono NF";
+          ui_font = "Cabin";
+        })} '. * $s' "$f" > "$tmp" && run mv "$tmp" "$f"
+      '';
 
       home.packages = with pkgs; [
         yubikey-manager
