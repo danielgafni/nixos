@@ -47,8 +47,8 @@ Configuration is organized by **concern**, not by host. Each aspect is an attrse
 
 Three subdirectories:
 - **`features/`** - Reusable concerns (editors, desktop, CLI tools, theming, platform services)
-- **`hosts/`** - Per-host aspects (`DanPC.nix`, `framnix.nix`, `MacBook.nix`) that include feature aspects and link to `systems/` hardware configs
-- **`users/`** - Per-user aspects (`dan.nix`, `underdel.nix`) that include feature aspects and set user-specific data
+- **`hosts/`** - Per-host aspects (`DanPC.nix`, `MacBook.nix`) that include feature aspects and link to `systems/` hardware configs
+- **`users/`** - Per-user aspects (`dan.nix`) that include feature aspects and set user-specific data
 
 #### Aspect structure (`modules/aspects/`)
 
@@ -65,12 +65,11 @@ aspects/
 │   ├── linux/          # Linux desktop (wayland, hyprland, hyprpanel, ...)
 │   ├── base.nix        # Base cross-platform HM config
 │   └── shared-hm.nix   # Cross-platform feature bundle + platform variants
-├── hosts/              # DanPC.nix, framnix.nix, MacBook.nix
+├── hosts/              # DanPC.nix, MacBook.nix
 └── users/
     ├── dan.nix         # Cross-platform user config
-    ├── underdel.nix    # Cross-platform user config
     ├── darwin/         # macOS user entry points (dan-darwin)
-    └── linux/          # Linux user entry points (dan-linux, underdel-linux)
+    └── linux/          # Linux user entry points (dan-linux)
 ```
 
 #### Include graph
@@ -90,10 +89,9 @@ Platform-specific NixOS `configuration.nix` and `hardware-configuration.nix` fil
 | Host | System | Class | Users |
 |------|--------|-------|-------|
 | DanPC | x86_64-linux | nixos | dan |
-| framnix | x86_64-linux | nixos | dan, underdel |
 | MacBook | aarch64-darwin | darwin | dan |
 
-Standalone home profiles: `dan@DanPC`, `dan@framnix`, `dan@MacBook`, `underdel@framnix`.
+Standalone home profiles: `dan@DanPC`, `dan@MacBook`.
 
 ## Conventions
 

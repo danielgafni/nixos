@@ -2,8 +2,6 @@
   description = "@danielgafni's NixOS config";
 
   inputs = {
-    nixos-hardware.url = "github:NixOS/nixos-hardware";
-
     nixpkgs-wayland.url = "github:nix-community/nixpkgs-wayland";
     nix-vscode-extensions.url = "github:nix-community/nix-vscode-extensions";
 

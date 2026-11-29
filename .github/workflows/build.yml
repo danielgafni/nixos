@@ -28,7 +28,6 @@ jobs:
       matrix:
         host:
           - DanPC
-          - framnix
     runs-on: ubuntu-latest
     name: Build NixOS for ${{ matrix.host }}
     steps:
@@ -65,9 +64,6 @@ jobs:
       matrix:
         include:
           - name: "dan@DanPC"
-            runner: ubuntu-latest
-            platform: linux
-          - name: "dan@framnix"
             runner: ubuntu-latest
             platform: linux
           - name: "dan@MacBook"

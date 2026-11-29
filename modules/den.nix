@@ -101,8 +101,6 @@
       hosts = {
         x86_64-linux = {
           DanPC.users.dan.aspect = "dan-linux";
-          framnix.users.dan.aspect = "dan-linux";
-          framnix.users.underdel.aspect = "underdel-linux";
         };
         # MacBook has no .users — darwin manages users via macOS, not nix-darwin.
         # NixOS hosts need .users for OS-level user creation (define-user, primary-user).
@@ -114,8 +112,6 @@
       homes = {
         x86_64-linux = {
           "dan@DanPC".aspect = "dan-linux";
-          "dan@framnix".aspect = "dan-linux";
-          "underdel@framnix".aspect = "underdel-linux";
         };
         aarch64-darwin."dan@MacBook".aspect = "dan-darwin";
       };
@@ -168,52 +164,6 @@
         };
       };
 
-      framnix = let
-        darkAfterSeconds = 60 * 5;
-        lockAfterSeconds = 60 * 15;
-      in rec {
-        hyprlock.monitor = "eDP-1";
-        ui.scale = 1.6;
-        scaled = x: (builtins.ceil (x * ui.scale));
-        wayland.hyprland.monitor = [
-          {
-            output = "";
-            mode = "preferred";
-            position = "auto";
-            inherit (ui) scale;
-          }
-        ];
-        wayland.hyprlock.auth = ["pam:enabled" "fingerprint:enabled"];
-        wayland.hypridle.listener = [
-          {
-            timeout = darkAfterSeconds;
-            on-timeout = ''brightnessctl -s set 15%'';
-            on-resume = ''brightnessctl -r'';
-          }
-          {
-            timeout = darkAfterSeconds;
-            on-timeout = ''brightnessctl -sd platform::kbd_backlight set 0'';
-            on-resume = ''brightnessctl -rd platform::kbd_backlight'';
-          }
-          {
-            timeout = lockAfterSeconds + 30;
-            on-timeout = ''hyprctl dispatch dpms off'';
-            on-resume = ''hyprctl dispatch dpms on'';
-          }
-        ];
-        font = {
-          titles.size = 14;
-          text.size = 12;
-        };
-        cursor.size = 12;
-        wayle.modules = {
-          # coretemp on this box. Unverified from DanPC — if the label differs,
-          # `sensors` lists it, or set "auto".
-          cpu.tempSensor = "Package id 0";
-          right = ["clock" "volume" "network" "bluetooth" "cpu" "systray" "idle-inhibit" "notifications" "battery" "keyboard-input" "power"];
-        };
-      };
-
       MacBook = {
         font = {
           titles.size = 18;
@@ -253,11 +203,6 @@
             program = "zeditor";
           }
         ];
-      };
-      underdel = {
-        email = "linagafni@gmail.com";
-        fullName = "Lina Gafni";
-        hyprland.autostart = [];
       };
     };
   };
