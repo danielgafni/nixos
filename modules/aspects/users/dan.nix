@@ -18,6 +18,7 @@
       den.aspects.cursor
       den.aspects.claude-code
       den.aspects.codex
+      den.aspects.agent-skills
       # Dev tools
       den.aspects.krewfile
       den.aspects.content
