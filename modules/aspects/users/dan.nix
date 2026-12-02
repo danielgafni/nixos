@@ -116,7 +116,17 @@
         vim
         obsidian
         pyright
-        ruff
+        # nixpkgs lags upstream; drop once nixpkgs ships >= 0.17.6
+        (ruff.overrideAttrs (finalAttrs: _: {
+          version = "0.17.6";
+          src = pkgs.fetchFromGitHub {
+            owner = "astral-sh";
+            repo = "ruff";
+            tag = finalAttrs.version;
+            hash = "sha256-tvpUTdMRRWNxuAxCU0rWIU4Lt67+aazmmacKgnB6xKo=";
+          };
+          cargoHash = "sha256-3Is1vACExGKqqiINJqS324WJNz1NI36G3k9zgV1RrKg=";
+        }))
         uv
         graphite-cli
         gh-stack
