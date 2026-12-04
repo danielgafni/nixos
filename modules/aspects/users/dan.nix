@@ -117,7 +117,31 @@
         pyright
         ruff
         uv
-        graphite-cli
+        # nixpkgs wraps gt in a bwrap FHS env on Linux, where root-owned /nix/store
+        # files appear as `nobody` and ssh rejects ~/.ssh/config ("Bad owner").
+        # Use the unwrapped binary instead; nix-ld provides the loader.
+        ((graphite-cli.override {buildFHSEnv = args: builtins.head (args.targetPkgs pkgs);}).overrideAttrs (old: let
+          version = "1.8.7";
+          suffix =
+            {
+              x86_64-linux = "linux-x64";
+              aarch64-darwin = "darwin-arm64";
+            }.${
+              pkgs.stdenv.hostPlatform.system
+            };
+        in {
+          inherit version;
+          src = pkgs.fetchurl {
+            url = "https://registry.npmjs.org/@withgraphite/graphite-cli-${suffix}/-/graphite-cli-${suffix}-${version}.tgz";
+            hash =
+              {
+                x86_64-linux = "sha256-L8uu2P45xjex6WND/I+MAxbaY+esH9MgXL4QO0Alm3U=";
+                aarch64-darwin = "sha256-BSbXg5JvQe28rKkuAuwqUkZ2M69EL+2TS90YFF0kZHg=";
+              }.${
+                pkgs.stdenv.hostPlatform.system
+              };
+          };
+        }))
         gh-stack
         cargo
         rustc
