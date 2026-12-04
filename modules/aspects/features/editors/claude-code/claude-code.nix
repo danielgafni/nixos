@@ -38,6 +38,7 @@
           "pyright-lsp@claude-plugins-official" = true;
           "codex@openai-codex" = true;
           "avoid-ai-writing@conorbronsdon-skills" = true;
+          "cc-plugin-you-should-know@builtin" = true;
         };
 
         extraKnownMarketplaces = {
