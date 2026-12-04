@@ -282,6 +282,10 @@
           xwayland.enable = true;
         };
         zsh.enable = true;
+        # Its /nix/store `Include` in /etc/ssh/ssh_config breaks ssh inside bwrap/FHS
+        # envs (e.g. graphite-cli): root is unmapped there, so ssh rejects the
+        # included file as owned by `nobody`. Only needed for `ssh unix/…`/`vsock/…`.
+        ssh.systemd-ssh-proxy.enable = false;
         nix-ld = {
           enable = true;
           libraries = with pkgs; [
