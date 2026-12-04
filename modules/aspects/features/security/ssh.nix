@@ -1,6 +1,6 @@
 {den, ...}: {
   den.aspects.ssh = {
-    homeManager = _: {
+    homeManager = {lib, ...}: {
       programs.ssh = {
         enable = true;
         enableDefaultConfig = false;
@@ -14,6 +14,17 @@
         extraOptionOverrides.Include = "~/.sky/generated/ssh/*";
         matchBlocks = {};
       };
+
+      # Inside bwrap/FHS envs (e.g. graphite-cli) root is unmapped, so a
+      # /nix/store-symlinked ~/.ssh/config appears owned by `nobody` and ssh
+      # rejects it ("Bad owner or permissions"). Link the generated config
+      # elsewhere and install it as a real user-owned file instead.
+      # https://github.com/nix-community/home-manager/issues/322
+      home.file.".ssh/config".target = ".ssh/config.hm";
+      home.activation.sshConfig = lib.hm.dag.entryAfter ["linkGeneration"] ''
+        run rm -f "$HOME/.ssh/config"
+        run install -m600 "$HOME/.ssh/config.hm" "$HOME/.ssh/config"
+      '';
     };
   };
 }
