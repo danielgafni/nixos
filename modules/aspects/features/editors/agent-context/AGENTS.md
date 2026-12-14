@@ -27,7 +27,11 @@ DevOps engineer, NixOS power user. Values clean, minimal, idiomatic code. Prefer
 
 ## Commits
 
-- Conventional commit style (`feat:`, `fix:`, `chore:`), scoped where the repo uses scopes (e.g. `fix(dan): …`).
+- Conventional commit style (`feat:`, `fix:`, `chore:`), scoped where the repo uses scopes (e.g. `fix(dan): …`), followed by an imperative English sentence that says what the change does. This applies to PR titles too.
+- Describe the technical change: name the resource, setting or behavior that changes, and how.
+- Only people and programs act. Don't make things the subject of a verb ("the database goes to M-20"); write "move the database to M-20".
+- Keep every word the sentence needs to mean something. Don't drop objects or prepositions to save space: "give flow every experiment" means nothing; "grant flow access to every experiment" does.
+- Don't copy the phrasing of earlier commits that break these rules, even where the repo's style says to match surrounding conventions.
 - Commit or push only when asked.
 
 ## Karpathy Guidelines
