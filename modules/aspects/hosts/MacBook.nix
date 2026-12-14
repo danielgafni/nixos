@@ -48,6 +48,9 @@
           autohide = true;
           autohide-delay = 3.0;
         };
+        # "Click wallpaper to reveal desktop" shoves all windows off-screen and
+        # fights AeroSpace's layout; restrict it to Stage Manager.
+        WindowManager.EnableStandardClickToShowDesktop = false;
         # NSGlobalDomain._HIHideMenuBar = true;
       };
     };
